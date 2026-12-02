@@ -106,31 +106,16 @@ const StockLedgerReport = () => {
 
   const fetchItems = async (tab) => {
     try {
-      // RM: materials list. FP: all recipes (one recipe = one product; includes zero stock)
-      const endpoint = tab === 'RM' ? '/add-materials' : '/recipe/for-production';
-      const res = await api.get(endpoint);
-      const responseData = Array.isArray(res.data) ? res.data : res.data?.data || [];
-
-      const uniqueItems = new Map();
-      responseData.forEach((item) => {
-        if (tab === 'RM') {
-          const key = item.rm_id;
-          const label = item.name || item.rm_name || `Material ${key}`;
-          if (key && !uniqueItems.has(key)) uniqueItems.set(key, { value: key, label });
-          return;
-        }
-        // FP: same recipe name → one dropdown option (value = first recipe_id)
-        const recipeId = item.recipe_id || item.id;
-        const label = item.name || `Recipe ${recipeId}`;
-        const nameKey = String(label).trim().toLowerCase().replace(/\s+/g, ' ');
-        if (recipeId && nameKey && !uniqueItems.has(nameKey)) {
-          uniqueItems.set(nameKey, { value: recipeId, label });
-        }
+      // Report-owned endpoint — does not touch product-batches route
+      const res = await api.get('/reports/stock-ledger-items', {
+        params: { tab },
       });
+      const responseData = Array.isArray(res.data) ? res.data : [];
       setItemOptions(
-        Array.from(uniqueItems.values()).sort((a, b) =>
-          String(a.label).localeCompare(String(b.label))
-        )
+        responseData.map((item) => ({
+          value: item.value,
+          label: item.label,
+        }))
       );
     } catch (err) {
       console.error('Item list fetch error:', err);
