@@ -106,9 +106,9 @@ const StockLedgerReport = () => {
 
   const fetchItems = async (tab) => {
     try {
-      const endpoint = tab === 'RM' ? '/add-materials' : '/product-batches';
-      const params = tab === 'RM' ? {} : { type: 'summary' };
-      const res = await api.get(endpoint, { params });
+      // RM: materials list. FP: all recipes (one recipe = one product; includes zero stock)
+      const endpoint = tab === 'RM' ? '/add-materials' : '/recipe/for-production';
+      const res = await api.get(endpoint);
       const responseData = Array.isArray(res.data) ? res.data : res.data?.data || [];
 
       const uniqueItems = new Map();
@@ -119,11 +119,19 @@ const StockLedgerReport = () => {
           if (key && !uniqueItems.has(key)) uniqueItems.set(key, { value: key, label });
           return;
         }
-        const productId = item.product_master_id || item.product?.id || item.id;
-        const label = item.product?.name || item.name || item.product_name || `Product ${productId}`;
-        if (productId && !uniqueItems.has(productId)) uniqueItems.set(productId, { value: productId, label });
+        // FP: same recipe name → one dropdown option (value = first recipe_id)
+        const recipeId = item.recipe_id || item.id;
+        const label = item.name || `Recipe ${recipeId}`;
+        const nameKey = String(label).trim().toLowerCase().replace(/\s+/g, ' ');
+        if (recipeId && nameKey && !uniqueItems.has(nameKey)) {
+          uniqueItems.set(nameKey, { value: recipeId, label });
+        }
       });
-      setItemOptions(Array.from(uniqueItems.values()));
+      setItemOptions(
+        Array.from(uniqueItems.values()).sort((a, b) =>
+          String(a.label).localeCompare(String(b.label))
+        )
+      );
     } catch (err) {
       console.error('Item list fetch error:', err);
       setItemOptions([]);
