@@ -221,7 +221,25 @@ const EntityBalanceReport = () => {
                       onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                     >
                       <td style={{ color: '#94a3b8' }}>{(page - 1) * 50 + (index + 1)}</td>
-                      <td className="font-bold">{row.name}</td>
+                      <td className="font-bold">
+                        {row.name}
+                        {row.is_linked ? (
+                          <span
+                            style={{
+                              marginLeft: 8,
+                              fontSize: 10,
+                              fontWeight: 600,
+                              color: '#0369a1',
+                              background: '#e0f2fe',
+                              borderRadius: 4,
+                              padding: '2px 6px',
+                            }}
+                            title="Customer + Supplier linked — balance matches Linked Entity Ledger"
+                          >
+                            Linked
+                          </span>
+                        ) : null}
+                      </td>
                       <td className="text-right font-bold" style={{ color: row.balance >= 0 ? '#2e7d32' : '#c62828' }}>
                         {Math.abs(row.balance).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                         <span style={{ fontSize: '10px', marginLeft: '4px' }}>{row.balance >= 0 ? '(Dr)' : '(Cr)'}</span>
