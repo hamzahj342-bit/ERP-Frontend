@@ -45,6 +45,7 @@ import SalesmanForm from './Components/SalesmanForm';
 import SalesmanTourReport from './Reports/SalesmanTourReport';
 import SalesmanLedgerReport from './Reports/SalesmanLedgerReport';
 import SalesmanCustomersBalanceReport from './Reports/SalesmanCustomersBalanceReport';
+import SalesmanReceiptsReport from './Reports/SalesmanReceiptsReport';
 import CreateAccount from './Pages/CreateAccount';
 import AccountList from './Pages/AccountList';
 import GeneralVoucherForm from './PaymentVouchers/GeneralVoucherForm';
@@ -280,6 +281,7 @@ const App = () => {
         <Route path='/reports/salesman' element={<PermissionRoute permission="reports.salesman"> <SalesmanTourReport /> </PermissionRoute>} />
         <Route path='/reports/salesman-ledger' element={<PermissionRoute permission="reports.salesman"> <SalesmanLedgerReport /> </PermissionRoute>} />
         <Route path='/reports/salesman-customers-balance' element={<PermissionRoute permission="reports.salesman"> <SalesmanCustomersBalanceReport /> </PermissionRoute>} />
+        <Route path='/reports/salesman-receipts' element={<PermissionRoute permission="reports.salesman_receipts"> <SalesmanReceiptsReport /> </PermissionRoute>} />
         <Route path='/stock-ledger' element={<PermissionRoute permission="reports.stock_ledger"> <StockLedgerReport /> </PermissionRoute>} />
         <Route path='/inventory-adjustment-report' element={<PermissionRoute permission="reports.inventory_adjustment"> <InventoryAdjustmentReport /> </PermissionRoute>} />
         <Route path='/payable-receivable-report' element={<PermissionRoute permission="reports.payable_receivable"> <PayableReceivableReport /> </PermissionRoute>} />

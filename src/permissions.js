@@ -79,6 +79,7 @@ export const PERMISSION_GROUPS = [
       { key: "reports.receivable_register", label: "Receivable Register Report" },
       { key: "reports.cash_report", label: "Cash / Voucher Report" },
       { key: "reports.salesman", label: "Salesman / Tour Reports" },
+      { key: "reports.salesman_receipts", label: "Salesman Receipts Report" },
       { key: "reports.stock_ledger", label: "Stock Ledger Report" },
       { key: "reports.inventory_adjustment", label: "Inventory Adjustment Report" },
       { key: "reports.payable_receivable", label: "Payable & Receivable Report" },

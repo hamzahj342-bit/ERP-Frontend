@@ -273,6 +273,16 @@ const Reports = () => {
                             />
 
                             <ReportCard 
+                                title="Salesman Receipts"
+                                description="Customer Receivable payments tagged to a salesman on vouchers (JV, BRV, CRV) within the selected dates."
+                                icon={<FaMoneyBillWave />}
+                                path="/reports/salesman-receipts" 
+                                color="#047857" 
+                                perm="reports.salesman_receipts"
+                                navigate={navigate}
+                            />
+
+                            <ReportCard 
                                 title="Inventory Adjustment Report"
                                 description="Add and deduct stock adjustments for raw materials and finished products, with qty, cost, reason and user."
                                 icon={<FaBalanceScale />}
