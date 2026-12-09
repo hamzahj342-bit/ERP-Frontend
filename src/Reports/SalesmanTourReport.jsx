@@ -225,6 +225,7 @@ const SalesmanTourReport = () => {
         "Gross Profit",
         "Tour Expenses",
         "Net After Tour Exp",
+        "Recovery",
       ];
       const rows = (perfData.rows || []).map((r) => [
         r.salesman_name,
@@ -235,6 +236,7 @@ const SalesmanTourReport = () => {
         Number(r.gross_profit || 0),
         Number(r.tour_expenses || 0),
         Number(r.net_after_tour_expense || 0),
+        Number(r.recovery || 0),
       ]);
       const ws = XLSX.utils.aoa_to_sheet([
         ["SALESMAN PERFORMANCE"],
@@ -305,7 +307,7 @@ const SalesmanTourReport = () => {
     if (activeTab === "performance") {
       autoTable(doc, {
         startY: 26,
-        head: [["Salesman", "Sale", "Return", "Net", "COGS", "GP", "Tour Exp", "Net"]],
+        head: [["Salesman", "Sale", "Return", "Net", "COGS", "GP", "Tour Exp", "Net", "Recovery"]],
         body: (perfData.rows || []).map((r) => [
           r.salesman_name,
           Number(r.sale || 0).toFixed(2),
@@ -315,6 +317,7 @@ const SalesmanTourReport = () => {
           Number(r.gross_profit || 0).toFixed(2),
           Number(r.tour_expenses || 0).toFixed(2),
           Number(r.net_after_tour_expense || 0).toFixed(2),
+          Number(r.recovery || 0).toFixed(2),
         ]),
         styles: { fontSize: 8 },
         headStyles: { fillColor: [15, 23, 42] },
@@ -511,6 +514,7 @@ const SalesmanTourReport = () => {
                     <SummaryCard label="Gross Profit" value={perfData.totals.gross_profit} />
                     <SummaryCard label="Tour Expenses" value={perfData.totals.tour_expenses} />
                     <SummaryCard label="Net After Tour Exp" value={perfData.totals.net_after_tour_expense} />
+                    <SummaryCard label="Recovery" value={perfData.totals.recovery} />
                   </div>
                 )}
                 <div className="sm-table-wrap">
@@ -525,6 +529,7 @@ const SalesmanTourReport = () => {
                         <th className="sm-amt">Gross Profit</th>
                         <th className="sm-amt">Tour Expenses</th>
                         <th className="sm-amt">Net After Tour Exp</th>
+                        <th className="sm-amt">Recovery</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -539,11 +544,12 @@ const SalesmanTourReport = () => {
                             <AmountCell value={r.gross_profit} />
                             <AmountCell value={r.tour_expenses} />
                             <AmountCell value={r.net_after_tour_expense} strong />
+                            <AmountCell value={r.recovery} strong />
                           </tr>
                         ))
                       ) : (
                         <tr>
-                          <td colSpan="8" className="sm-empty">
+                          <td colSpan="9" className="sm-empty">
                             {loading ? "Loading..." : "No data for selected period."}
                           </td>
                         </tr>

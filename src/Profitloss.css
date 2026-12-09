@@ -380,16 +380,16 @@
 /* —— Salesman / Tour report —— */
 .sm-summary-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(140px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
   margin: 4px 0 18px;
 }
 
 .sm-summary-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 14px 16px;
+  border-radius: 6px;
+  padding: 8px 10px;
   min-width: 0;
 }
 
@@ -399,19 +399,23 @@
 }
 
 .sm-summary-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   color: #64748b;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
-  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sm-summary-value {
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 700;
   color: #0f172a;
   word-break: break-word;
+  line-height: 1.25;
 }
 
 .sm-summary-card.is-neg .sm-summary-value {
@@ -506,12 +510,12 @@
 
 @media (max-width: 900px) {
   .sm-summary-grid {
-    grid-template-columns: repeat(2, minmax(140px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 560px) {
   .sm-summary-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
