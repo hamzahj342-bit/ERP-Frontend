@@ -6,6 +6,7 @@ import {
     FaMoneyBillWave,
     FaWallet,
     FaUniversity,
+    FaBalanceScale,
 } from 'react-icons/fa';
 import '../RM_CardLayout.css';
 import Footer from '../Components/Footer';
@@ -75,6 +76,15 @@ const Transactions = () => {
                                 icon={<FaMoneyBillWave />}
                                 path="/payments-list"
                                 color="#DC3545"
+                                navigate={navigate}
+                            />
+
+                            <TransactionTypeCard 
+                                title="Opening Party Balances"
+                                description="Set startup receivable/payable balances for customers and suppliers (Opening Balance Equity)."
+                                icon={<FaBalanceScale />}
+                                path="/opening-party-balance-entry"
+                                color="#6b7280"
                                 navigate={navigate}
                             />
                         </div>
