@@ -46,6 +46,8 @@ import SalesmanTourReport from './Reports/SalesmanTourReport';
 import SalesmanLedgerReport from './Reports/SalesmanLedgerReport';
 import SalesmanCustomersBalanceReport from './Reports/SalesmanCustomersBalanceReport';
 import SalesmanReceiptsReport from './Reports/SalesmanReceiptsReport';
+import OpeningPartyBalanceList from './Pages/OpeningPartyBalanceList';
+import OpeningPartyBalanceForm from './Pages/OpeningPartyBalanceForm';
 import CreateAccount from './Pages/CreateAccount';
 import AccountList from './Pages/AccountList';
 import GeneralVoucherForm from './PaymentVouchers/GeneralVoucherForm';
@@ -243,6 +245,8 @@ const App = () => {
         <Route path="/bank-voucher-form" element={<PermissionRoute permission="accounts.transactions"> <BankVoucherForm /> </PermissionRoute>} />
         <Route path="/payment-transaction/:invoiceNo" element={<PermissionRoute permission="accounts.transactions"> <PaymentTransactionInvoice /> </PermissionRoute>} />
         <Route path="/payment-transactions/:invoiceNo" element={<PermissionRoute permission="accounts.transactions"> <PaymentTransactionInvoice /> </PermissionRoute>} />
+        <Route path="/opening-party-balance-entry" element={<PermissionRoute permission="accounts.transactions"> <OpeningPartyBalanceList /> </PermissionRoute>} />
+        <Route path="/opening-party-balance-form" element={<PermissionRoute permission="accounts.transactions"> <OpeningPartyBalanceForm /> </PermissionRoute>} />
         <Route path="/investment-list" element={<PermissionRoute permission="accounts.transactions"> <InvestmentList /> </PermissionRoute>} />
         <Route path="/investment" element={<PermissionRoute permission="accounts.transactions"> <InvestmentForm /> </PermissionRoute>} />
 
