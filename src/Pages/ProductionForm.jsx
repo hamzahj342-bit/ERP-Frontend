@@ -4,7 +4,7 @@ import { FaArrowLeft, FaCheckCircle, FaExclamationTriangle } from 'react-icons/f
 import { toast } from 'react-toastify';
 import NavigationBar from '../Components/NavigationBar';
 import Footer from '../Components/Footer';
-import { calculateDynamicFIFOCost } from "../utilities/FIFO_Production";
+import { calculateDynamicFIFOCost, qtyExceedsAvailable } from "../utilities/FIFO_Production";
 import api from "../../api"; 
 import "../css/FP/Production/ProductionForm.css"; 
 
@@ -166,7 +166,7 @@ const ProductionForm = () => {
       return toast.error(`Production Quantity cannot be less than ${minAllowedQty}`);
     }
 
-    const outOfStock = materials.filter(mat => mat.required_qty > mat.total_available_stock);
+    const outOfStock = materials.filter(mat => qtyExceedsAvailable(mat.required_qty, mat.total_available_stock));
     if (!isEditMode && outOfStock.length > 0) { 
       return toast.error(`Insufficient stock! Check highlighted items.`);
     }
@@ -270,7 +270,7 @@ const ProductionForm = () => {
                 </div>
 
                 {materials.map((mat, index) => {
-                  const isShort = mat.required_qty > mat.total_available_stock;
+                  const isShort = qtyExceedsAvailable(mat.required_qty, mat.total_available_stock);
                   return (
                     <div key={index} className={`consumption-row ${!isEditMode && isShort ? 'row-short-stock' : ''}`}>
                       <span style={{ fontWeight: '600' }}>
